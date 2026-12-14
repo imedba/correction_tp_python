@@ -105,3 +105,30 @@ if port_cherche in SERVICES:
 else:
     # Sinon j'affiche "Service inconnu"
     print("Service inconnu")
+
+DROITS = {
+    "stagiaire": ("1", "2", "3", "7", "d"),
+    "technicien": ("1", "2", "3", "4", "5", "7", "8", "9", "t", "d"),
+    "administrateur": ("1", "2", "3", "4", "5", "6", "7", "8", "9", "t", "d"),
+}
+
+# Partie 6
+
+def afficher_banniere(titre):
+    separateur = "=" * 30
+    print(separateur) # Ici on affiche 30 FOIS le "="
+    print(" " + titre) # On retourne à la ligne et on affiche le titre
+    print(separateur) # Ici on affiche 30 FOIS le "="
+
+def afficher_niveau_cpu(nom, cpu):
+    # SEUIL_CRITIQUE = 90
+    # SEUIL_ALERTE = 75
+    if cpu >= SEUIL_CRITIQUE:
+        print(f"🔴 {nom} : {cpu} % - CRITIQUE")
+    elif cpu >= SEUIL_ALERTE:
+        print(f"🟠 {nom} : {cpu} % - ALERTE")
+    else:
+        print(f"🟢 {nom} : {cpu} % - OK")
+
+for nom, ip, port, cpu in INVENTAIRE:
+    afficher_niveau_cpu(nom, cpu)
