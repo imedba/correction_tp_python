@@ -177,3 +177,65 @@ class Serveur:
 serveur1 = Serveur("web1", "10.0.0.1", 80, 92)
 serveur1.afficher()
 serveur1.verifier()
+serveur2 = Serveur("web2", "10.0.0.2", 80, 76)
+serveur2.arreter()
+
+class Parc:
+    def __init__(self):
+        self.serveurs = []
+
+    def ajouter(self, serveur):
+        self.serveurs.append(serveur)
+    def afficher(self):
+        for serveur in self.serveurs:
+            serveur.afficher()
+        print(f"Total : {len(self.serveurs)}") # len retourne la taille d'une liste, ici ca va retourner la taille de la liste serveurs
+    def verifier_tout(self):
+        for serveur in self.serveurs:
+            serveur.verifier()
+    def statistiques(self):
+        nb_serveurs_actifs = 0
+        nb_serveur_arrete = 0
+        moyenne_cpu = 0
+        cpu_max = 0
+        total = 0
+        cpu_max_nom = ""
+        for serveur in self.serveurs:
+            if serveur.actif == True:
+                nb_serveurs_actifs += 1
+                total += serveur.cpu
+                if serveur.cpu > cpu_max:
+                    cpu_max = serveur.cpu
+                    cpu_max_nom = serveur.nom
+            else:
+                nb_serveur_arrete += 1
+        print(f"Serveurs actifs : {nb_serveurs_actifs}")
+        print(f"Serveurs arrêtés : {nb_serveur_arrete}")
+        if nb_serveurs_actifs > 0:
+            print(f"CPU moyen (actifs) : {round(total / nb_serveurs_actifs, 1)}")
+            print(f"Serveur le plus chargé : {cpu_max_nom}")
+        else:
+            print("Aucuns serveur actif")
+
+    def demarrer_serveur(self, nom):
+            trouve = False
+            for serveur in self.serveurs:
+                if serveur.nom == nom:
+                    serveur.demarrer()
+                    trouve = True
+            if trouve == False:
+                print("Serveur introuvable")
+    
+    def arreter_serveur(self, nom):
+            trouve = False
+            for serveur in self.serveurs:
+                if serveur.nom == nom:
+                    serveur.arreter()
+                    trouve = True
+            if trouve == False:
+                print("Serveur introuvable")
+
+parc1 = Parc()
+
+for nom, ip, port, cpu in INVENTAIRE:
+    parc1.ajouter(Serveur(nom, ip, port, cpu)) 
