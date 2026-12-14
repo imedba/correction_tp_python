@@ -132,3 +132,48 @@ def afficher_niveau_cpu(nom, cpu):
 
 for nom, ip, port, cpu in INVENTAIRE:
     afficher_niveau_cpu(nom, cpu)
+
+# Partie 6
+
+# PascalCase
+# camelCase
+# snake_case
+# kebab-case-bonjour-aurevoir
+
+
+class Serveur:
+    def __init__(self, nom, ip, port, cpu, actif = True):
+        self.nom = nom
+        self.cpu = cpu
+        self.ip = ip
+        self.port = port
+        self.actif = actif
+
+    def demarrer(self):
+        self.actif = True
+        print("🟢 ", self.nom, " démarré")
+
+    def arreter(self):
+        self.actif = False
+        print("🔴 ", self.nom, " arreté")
+
+    def afficher(self):
+        if self.port in SERVICES:
+            service = SERVICES[self.port]
+        else:
+            service = "inconnu"
+        if self.actif == True:
+            etat = "actif"
+        else:
+            etat = "arrêté"
+        print(f"{self.nom} - {self.ip} - {self.port} ({service} - CPU % - {etat})")
+
+    def verifier(self):
+        if self.actif:
+            afficher_niveau_cpu(self.nom, self.cpu)
+        else:
+            print(f"⚫ {self.nom} : arrêté")
+
+serveur1 = Serveur("web1", "10.0.0.1", 80, 92)
+serveur1.afficher()
+serveur1.verifier()
