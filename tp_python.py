@@ -166,7 +166,7 @@ class Serveur:
             etat = "actif"
         else:
             etat = "arrêté"
-        print(f"{self.nom} - {self.ip} - {self.port} ({service} - CPU % - {etat})")
+        print(f"{self.nom} - {self.ip} - {self.port} ({service} - {cpu} % - {etat})")
 
     def verifier(self):
         if self.actif:
@@ -212,7 +212,7 @@ class Parc:
         print(f"Serveurs actifs : {nb_serveurs_actifs}")
         print(f"Serveurs arrêtés : {nb_serveur_arrete}")
         if nb_serveurs_actifs > 0:
-            print(f"CPU moyen (actifs) : {round(total / nb_serveurs_actifs, 1)}")
+            print(f"CPU moyen (actifs) : {round(total / nb_serveurs_actifs, 1)} %")
             print(f"Serveur le plus chargé : {cpu_max_nom}")
         else:
             print("Aucuns serveur actif")
@@ -238,4 +238,7 @@ class Parc:
 parc1 = Parc()
 
 for nom, ip, port, cpu in INVENTAIRE:
-    parc1.ajouter(Serveur(nom, ip, port, cpu)) 
+    parc1.ajouter(Serveur(nom, ip, port, cpu))
+
+parc1.afficher()
+parc1.statistiques()
