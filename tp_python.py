@@ -1,0 +1,82 @@
+# Partie 1
+
+# CI DESSOUS JE DEFINIS 2 MACROS
+NOM_ENTREPRISE = "DELL"
+VERSION = 1.0
+
+# Variables partie 4
+
+
+
+username = input("What's your name ? ")
+print("==============================")
+print("PARC DE SERVEURS - "+NOM_ENTREPRISE) 
+print("==============================")
+print("Version "+str(VERSION))
+print("Bienvenue "+username+" !")
+
+# Partie 2
+
+niveau = int(input("Quel est votre niveau d'accès ? (1, 2 ou 3) : "))
+
+if (niveau == 1):
+    role = "stagiaire"
+    print("Accès en lecture seule")
+elif (niveau == 2):
+    role = "technicien"
+    print("Accès standard")
+elif (niveau == 3):
+    role = "administrateur"
+    print("Accès complet")
+else:
+    role = "stagiaire"
+    print("Niveau inconnu, accès en lecture seule")
+
+# Partie 3
+if role == "administrateur":
+    essais = 0 # J'initialise une veriable essais à 0
+    authentifie = False
+    while essais < 3 and authentifie == False:
+        mot_de_passe = input("Mot de passe : ")
+        essais = essais + 1
+        if (mot_de_passe == "admin2026"):
+            authentifie = True # dans le cas ou le mdp est bon
+        else:
+            print("Mot de passe incorrect. Essais restants : "+ str(3 - essais))
+    if (authentifie == True):
+        print("Authentification réussie")
+    else:
+        print("Accès refusé")
+        role = "stagiaire"
+
+
+INVENTAIRE = [
+    ("web1", "10.0.0.1", 80, 45),
+    ("web2", "10.0.0.2", 80, 92),
+    ("db1", "10.0.0.3", 5432, 78),
+    ("cache1", "10.0.0.4", 6379, 30),
+    ("mail1", "10.0.0.5", 25, 88),
+]
+
+for nom, ip, port, cpu in INVENTAIRE:
+    print(f"{nom} - {ip} - port {port}")
+print(f"Nombre de serveurs : {len(INVENTAIRE)}")
+
+# Ici on créer une liste vide nommé noms
+noms = []
+for elem in INVENTAIRE: # a chaque tour de boucle elem c'est chaque tuple de la liste, a chaque tour de boucle elem c'est chaque tuple
+    noms.append(elem[0])
+print(noms)
+
+NIVEAUX_ALERTE = (75, 90)
+# SEUIL_CRITIQUE = NIVEAUX_ALERTE[1]
+# SEUL_ALERTE = NIVEAUX_ALERTE[0]
+SEUIL_ALERTE, SEUIL_CRITIQUE = NIVEAUX_ALERTE 
+# Comme ca SEUIL_ALERTE = 75 et SEUIL_CRITIQUE = 90
+
+# print(f"SEUIL_ALERTE : {SEUIL_ALERTE} SEUIL CRITIQUE : {SEUIL_CRITIQUE}")
+compteur = 0
+for nom, ip, port, cpu in INVENTAIRE:
+    if cpu > SEUIL_ALERTE:
+        compteur = compteur + 1
+print(f"Serveur au dessus du seuil d'alerte : {compteur}")
