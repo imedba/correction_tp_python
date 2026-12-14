@@ -80,3 +80,28 @@ for nom, ip, port, cpu in INVENTAIRE:
     if cpu > SEUIL_ALERTE:
         compteur = compteur + 1
 print(f"Serveur au dessus du seuil d'alerte : {compteur}")
+
+# Partie 5
+
+SERVICES = {
+    80 : "HTTP",
+    443 : "HTTPS",
+    22 : "SSH",
+    25 : "SMTP",
+    5432 : "POSTGRESQL",
+    6379 : "REDIS"
+}
+
+# Afficher l'inventaire
+for port in SERVICES:
+    print(f"{port} : {SERVICES[port]}")
+
+port_cherche = int(input("Quel port vous voulez ? : "))
+
+# Ci dessous, je vérifie si le port cherché est inclus dans le dictionnaire SERVICES
+if port_cherche in SERVICES:
+    # Si le port existe bien dans le dictionnaire SERVICES, alors j'affiche le service
+    print(f"Service : {SERVICES[port_cherche]}")
+else:
+    # Sinon j'affiche "Service inconnu"
+    print("Service inconnu")
